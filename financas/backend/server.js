@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import mongoose from 'mongoose';
 import dns from 'node:dns';
+import cors from 'cors';
 
 // tive um problema com o dns do windows que nao está mantendo a conexão, então em pesquisa que fiz achei essa opção
 // tive que fazer o import do DNS do node para poder rodar o server.js
@@ -11,6 +12,13 @@ dns.setServers(['8.8.8.8','1.1.1.1']);
 
 const app = express();
 app.use(express.json()); // API aceitando JSON
+
+app.use(cors({
+  origin: 'http://localhost:4200', // URL do Angular
+  methods: ['GET', 'POST', 'PUT','PATCH','DELETE','OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: false
+})); // Habilitando CORS para todas as rotas
 
 //Conexão com o MongoDB Atlas
 
