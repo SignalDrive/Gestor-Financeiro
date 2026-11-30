@@ -1,1 +1,76 @@
-<p>financas-componente works!</p>
+<h1> Gestor de Finanças </h1>
+
+<section>
+  <h2> Adicionar Finança </h2>
+  <form (ngSubmit)="criar()">
+    <div>
+      <label for="descricao">Descrição:</label>
+      <input [(ngModel)]="descricao" name="descricao" id="descricao" type="text">
+    </div>
+
+    <div>
+      <label for="valor">Valor:</label>
+      <input [(ngModel)]="valor" name="valor" step="0,01" id="valor" type="number">
+    </div>
+
+    <div>
+      <label for="tipo">Tipo:</label>
+      <select [(ngModel)]="tipo" name="tipo" id="tipo">
+        <option value="receita">Receita</option>
+        <option value="despesa">Despesa</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="categoria">Categoria:</label>
+      <input [(ngModel)]="categoria" name="categoria" id="categoria" type="text">
+     <select name="categoria" [(ngModel)]="categoria">
+  <option value="">Selecione</option>
+  @for (c of categorias; track c.nome) {
+    <option [value]="c.nome">{{ c.nome }}</option>
+    <option value="">Selecione</option>
+    <option value="Salário">Salário</option>
+    <option value="Trabalho extra">Trabalho Extra</option>
+    <option value="Alimentação">Alimentação</option>
+    <option value="Transporte">Transporte</option>
+    <option value="Moradia">Moradia</option>
+    <option value="Saúde">Saúde</option>
+    <option value="Educação">Educação</option>
+    <option value="Lazer">Lazer</option>
+    <option value="Outros">Outros</option>}
+</select>
+    </div>
+
+    <div>
+      <label for="data">Data:</label>
+      <input [(ngModel)]="data" name="data" id="data" type="date">
+    </div>
+
+    <button type="submit"[disabled]="salvando()">Adicionar</button>
+  </form>
+  @if(erro()){ <p style ="color:red">{{ erro() }}</p>
+  }
+</section>
+
+<hr>
+
+<section>
+  <h2> Lista de Finanças </h2>
+  <button (click)="carregar()"[disabled]="carregando()">Recarregar</button>
+  @if (carregando()){
+    <p>Carregando...</p>
+  } @else {
+     @if(financas().length === 0){
+      <p>Nenhuma finança encontrada.</p>
+    } @else {
+      <ul>
+        @for (f of financas(); track f._id) {
+          <li>
+            <strong>{{f.descricao}}</strong> - {{f.valor}} - {{f.tipo}} - {{f.categoria}} - {{f.data}}
+            <button (click)="excluir(f._id)">Remover</button>
+          </li>
+        }
+      </ul>
+      }
+  }
+</section>
