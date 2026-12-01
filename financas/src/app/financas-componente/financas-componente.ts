@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { signal,computed } from '@angular/core';
 import { DatePipe } from '@angular/common';
 
+// Alexander da Silva Fernandes
+// RA 251070
 
 // Definição das categorias com cores
 export const Categorias = [

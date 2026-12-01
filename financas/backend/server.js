@@ -4,6 +4,10 @@ import mongoose from 'mongoose';
 import dns from 'node:dns';
 import cors from 'cors';
 
+// Alexander da Silva Fernandes
+// RA 251070
+
+
 // tive um problema com o dns do windows que nao está mantendo a conexão, então em pesquisa que fiz achei essa opção
 // tive que fazer o import do DNS do node para poder rodar o server.js
 // (erro "querySrv ECONNREFUSED") dentro do Node.
